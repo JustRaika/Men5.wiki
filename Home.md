@@ -1,34 +1,30 @@
 # Table of Contents
-- [1. Shader Basics](#3-shader-basics)
-  - [1.1. Parallel Instancing](#31-parallel-instancing)
-  - [1.2. Vertex, Fragment \& Uniforms — How They Work Together](#32-vertex-fragment--uniforms--how-they-work-together)
-  - [1.3. Worth Mentioning](#33-worth-mentioning)
-    - [1.3.1. Coordinate Spaces \& Transformations](#331-coordinate-spaces--transformations)
-    - [1.3.2. Interpolation](#332-interpolation)
-    - [1.3.3. Precision Qualifiers](#333-precision-qualifiers)
-    - [1.3.4. Data Types \& Vectors](#334-data-types--vectors)
-    - [1.3.5. Branching \& Performance](#335-branching--performance)
-    - [1.3.6. Time \& Animation](#336-time--animation)
-    - [1.3.7. Determinism \& Statelessness](#337-determinism--statelessness)
-- [2. Shader Preset (for THREE.ShaderMaterial)](#4-shader-preset-for-threeshadermaterial)
-- [3. Shader Knowlege aquired](#5-shader-knowlege-aquired)
-- [4. Snippets](#6-snippets)
-  - [4.1. Noises](#61-noises)
-    - [4.1.1. Worley 3D](#611-worley-3d)
-    - [4.1.2. Perlin 3D](#612-perlin-3d)
-    - [4.1.3. Perlin 4D](#613-perlin-4d)
-    - [4.1.4. Simplex 3D](#614-simplex-3d)
-    - [4.1.5. Simplex 3D Gradient](#615-simplex-3d-gradient)
-    - [4.1.6. Simplex 4D](#616-simplex-4d)
-    - [4.1.7. Fractal Brownian motion](#617-fractal-brownian-motion)
-  - [5.2. Map UV to -1,1](#62-map-uv-to--11)
-  - [5.3. Map from -1,1 to 0,1](#63-map-from--11-to-01)
-  - [5.4. Custom smoothstep function of f](#64-custom-smoothstep-function-of-f)
-  - [6.5. Raymarch - basic SDF setup](#65-raymarch---basic-sdf-setup)
-- [6. Diffrent methods for complex shaders](#7-diffrent-methods-for-complex-shaders)
-- [7. Resources](#8-resources)
-  - [7.1. Three.js](#81-threejs)
-  - [7.2. Shader](#82-shader)
+- [1. Shader Basics](#1-shader-basics)
+  - [1.1. Parallel Instancing](#11-parallel-instancing)
+  - [1.2. Vertex, Fragment \& Uniforms — How They Work Together](#12-vertex-fragment--uniforms--how-they-work-together)
+  - [1.3. Worth Mentioning](#13-worth-mentioning)
+    - [1.3.1. Coordinate Spaces \& Transformations](#131-coordinate-spaces--transformations)
+    - [1.3.2. Interpolation](#132-interpolation)
+    - [1.3.3. Precision Qualifiers](#133-precision-qualifiers)
+    - [1.3.4. Data Types \& Vectors](#134-data-types--vectors)
+    - [1.3.5. Branching \& Performance](#135-branching--performance)
+    - [1.3.6. Time \& Animation](#136-time--animation)
+    - [1.3.7. Determinism \& Statelessness](#137-determinism--statelessness)
+- [2. Shader Preset (for THREE.ShaderMaterial)](#2-shader-preset-for-threeshadermaterial)
+- [3. Snippets](#3-snippets)
+  - [3.1. Noises](#31-noises)
+    - [3.1.1. Worley 3D](#311-worley-3d)
+    - [3.1.2. Perlin 3D](#312-perlin-3d)
+    - [3.1.3. Perlin 4D](#313-perlin-4d)
+    - [3.1.4. Simplex 3D](#314-simplex-3d)
+    - [3.1.5. Simplex 3D Gradient](#315-simplex-3d-gradient)
+    - [3.1.6. Simplex 4D](#316-simplex-4d)
+    - [3.1.7. Fractal Brownian motion](#317-fractal-brownian-motion)
+  - [4.2. Map UV to -1,1](#42-map-uv-to--11)
+  - [4.3. Map from -1,1 to 0,1](#43-map-from--11-to-01)
+  - [4.4. Custom smoothstep function of f](#44-custom-smoothstep-function-of-f)
+  - [4.5. Raymarch - basic SDF setup](#45-raymarch---basic-sdf-setup)
+- [5. Diffrent methods for complex shaders](#5-diffrent-methods-for-complex-shaders)
 
 # 1. Shader Basics
 All technical research is recorded on our [Miro!](https://miro.com/app/board/uXjVJGpaUj0=/?share_link_id=286442062973)
@@ -168,18 +164,9 @@ new THREE.ShaderMaterial({
 });
 ```
 
-# 3. Shader Knowlege aquired
-- Shader languages: GLSL
-- Shader types: Vertex, Fragment, Compute
-- Shader platforms: WebGL
-- Shader editors: Shadertoy
-- Uniforms
-- Setup and Include
-- Varyings
+# 3. Snippets
 
-# 4. Snippets
-
-## 4.1. Noises
+## 3.1. Noises
 For most of the 3D Noises, the position can me added to the time with a scalar. (4D Noises are ment to take the time in the 4th dimension):
 ```glsl
 vec3 p = v_position * 2.0 + 0.3 * u_time;
@@ -192,7 +179,7 @@ Some noises need to be normalized from -1,1 to 0,1. This is also shown in: "Map 
 vec3 n = noise(v_position); // n: -1,1
 gl_FragColor = vec4(vec3(0.5 + 0.5 * n), 1.0); // 0,1
 ```
-### 4.1.1. Worley 3D
+### 3.1.1. Worley 3D
 Most common: use F1 as grayscale 
 ```glsl
 float n = cellular(v_position * 3.0).x;
@@ -205,25 +192,25 @@ float edge = c.y - c.x;
 gl_FragColor = vec4(vec3(edge), 1.0);
 ```
 
-### 4.1.2. Perlin 3D
+### 3.1.2. Perlin 3D
 ```glsl
 float n = cnoise(v_position * 2.0);
 gl_FragColor = vec4(vec3(0.5 + 0.5 * n), 1.0);
 ```
 
-### 4.1.3. Perlin 4D
+### 3.1.3. Perlin 4D
 ```glsl
 float n = cnoise(vec4(v_position * 2.0, 0.3 * u_time));
 gl_FragColor = vec4(vec3(0.5 + 0.5 * n), 1.0);
 ```
 
-### 4.1.4. Simplex 3D
+### 3.1.4. Simplex 3D
 ```glsl
 float n = snoise(v_position * 2.0);
 gl_FragColor = vec4(vec3(0.5 + 0.5 * n), 1.0);
 ```
 
-### 4.1.5. Simplex 3D Gradient
+### 3.1.5. Simplex 3D Gradient
 Same as "Simplex 3D", but it returns additional information in "grad". Grad is a vector 3 that contains spatial derivative. That means the rate of change of a function with respect to spatial coordinates, so direction & strength. 
 ```glsl
 vec3 grad;
@@ -231,13 +218,13 @@ float n = snoise(v_position * 3.0, grad);
 gl_FragColor = vec4(vec3(0.5 + 0.5 * n), 1.0);
 ```
 
-### 4.1.6. Simplex 4D
+### 3.1.6. Simplex 4D
 ```glsl
 float n = snoise(vec4(v_position * 2.0, 0.3 * u_time));
 gl_FragColor = vec4(vec3(0.5 + 0.5 * n), 1.0);
 ```
 
-### 4.1.7. Fractal Brownian motion
+### 3.1.7. Fractal Brownian motion
 Fractal Brownian motion (fBm) takes a noise and adds octaves to it. That means multiple layers of the noise multiplied. With every octave, the base noise function is called again. With the "step", an offset can be added to each layer (diffrent in each layer).
 ```glsl
 vec3 pos = vec3(v_position.xy, 0.3 * u_time);
@@ -262,7 +249,7 @@ gl_FragColor = vec4(vec3(0.5 + 0.5 * n), 1.0);
 ```
 (After the scale, motion can be added. For example: scale + 0.3 * u_time)
 
-## 5.2. Map UV to -1,1
+## 4.2. Map UV to -1,1
 ```glsl
 vec2 p = v_uv * 2.0;
 vec2 q = p - vec2(0.5, 0.5);
@@ -271,7 +258,7 @@ vec2 q = p - vec2(0.5, 0.5);
 vec2 q = p - vec2(0.3, 0.6);
 ```
 
-## 5.3. Map from -1,1 to 0,1
+## 4.3. Map from -1,1 to 0,1
 ```glsl
 0.5 + 0.5 * n
 
@@ -285,7 +272,7 @@ float u = f * f * ( 3.0 - 2.0 * f );
 float u = smoothstep( 0.0, 1.0, f );
 ```
 
-## 5.5. Raymarch - basic SDF setup
+## 4.5. Raymarch - basic SDF setup
 ```glsl
 // raymarch definitions
 #define STEPS 64 // loop steps
@@ -336,7 +323,7 @@ void main() {
 }
 ```
 
-# 6. Diffrent methods for complex shaders
+# 5. Diffrent methods for complex shaders
 | Name | Method | Performance | Look | Pros / Cons | Notes |
 |------|---------------|------------|------|-------------|-------|
 | **Raymarched Volumetric** | Use a bounding mesh (sphere, cube, capsule) and compute the object procedurally per fragment using raymarching. Procedural noise, turbulence, and color are calculated in the fragment shader. | Medium–Heavy | ★★★★★ | Pros: Fully 3D volumetric, dynamic, controllable. Cons: Shader complexity, GPU heavy. | Mesh is only a container; standard for procedural volumes; good for fully dynamic effects. |
